@@ -1,0 +1,235 @@
+.wordle {
+  --wordle-bg: var(--background-primary);
+  --wordle-cell-bg: transparent;
+  --wordle-cell-border: var(--text-secondary);
+  --wordle-cell-text: var(--text-primary);
+  --wordle-correct: #538d4e;
+  --wordle-present: #b59f3b;
+  --wordle-absent: #3a3a3c;
+  --wordle-key-bg: var(--text-secondary);
+  --wordle-key-text: var(--background-primary);
+  --wordle-key-correct: #538d4e;
+  --wordle-key-present: #b59f3b;
+  --wordle-key-absent: #3a3a3c;
+}
+
+[data-theme="dark"] .wordle {
+  --wordle-absent: #565656;
+  --wordle-key-absent: #565656;
+}
+
+.wordle {
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0.25rem 0.75rem;
+  background: var(--wordle-bg);
+  font-family: "Poppins", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wordle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.wordle-header-left,
+.wordle-header-right {
+  flex-shrink: 0;
+  min-width: 2rem;
+}
+
+.wordle-header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wordle-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: 0.05em;
+  flex: 1;
+  text-align: center;
+}
+
+.wordle-theme-toggle {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--text-primary);
+  background: var(--wordle-key-bg);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.wordle-theme-toggle:hover {
+  opacity: 1;
+}
+
+.wordle-theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.wordle-new {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--wordle-present);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.wordle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.wordle-row {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.wordle-cell {
+  width: 2.5rem;
+  height: 2.5rem;
+  max-width: 14vw;
+  max-height: 14vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--wordle-cell-border);
+  border-radius: 4px;
+  color: var(--wordle-cell-text);
+  background: var(--wordle-cell-bg);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wordle-cell.filled {
+  border-color: var(--text-primary);
+}
+
+.wordle-cell.correct {
+  background: var(--wordle-correct);
+  border-color: var(--wordle-correct);
+  color: #fff;
+}
+
+.wordle-cell.present {
+  background: var(--wordle-present);
+  border-color: var(--wordle-present);
+  color: #fff;
+}
+
+.wordle-cell.absent {
+  background: var(--wordle-absent);
+  border-color: var(--wordle-absent);
+  color: #fff;
+}
+
+.wordle-message {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.wordle-message.win {
+  color: var(--wordle-correct);
+  font-weight: 600;
+}
+
+.wordle-message.lose strong {
+  text-transform: uppercase;
+}
+
+.wordle-message.invalid {
+  color: var(--wordle-present);
+  font-size: 0.8rem;
+}
+
+.wordle-keyboard {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 20rem;
+  padding: 0 0.25rem;
+}
+
+.wordle-keyrow {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.wordle-key {
+  min-width: 1.6rem;
+  height: 2.25rem;
+  padding: 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--wordle-cell-text);
+  background: var(--wordle-key-bg);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.wordle-key:hover {
+  opacity: 1;
+}
+
+.wordle-key:active {
+  transform: scale(0.96);
+}
+
+.wordle-key.wide {
+  min-width: 2.2rem;
+  font-size: 0.65rem;
+}
+
+.wordle-key.correct {
+  background: var(--wordle-key-correct);
+  color: #fff;
+}
+
+.wordle-key.present {
+  background: var(--wordle-key-present);
+  color: #fff;
+}
+
+.wordle-key.absent {
+  background: var(--wordle-key-absent);
+  color: #fff;
+}
